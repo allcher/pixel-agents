@@ -3,8 +3,6 @@ import type { AgentStateStore } from './agentStateStore.js';
 import type { LoadedAssets, LoadedCharacterSprites, LoadedPetSprites } from './assetLoader.js';
 import { readConfig, writeConfig } from './configPersistence.js';
 import { readLayoutFromFile, writeLayoutToFile } from './layoutPersistence.js';
-import { claudeProvider } from './providers/index.js';
-
 type WsSend = (message: Record<string, unknown>) => void;
 
 /** Async hook toggle side effect (install/uninstall + script copy). Provided by cli.ts. */
@@ -135,10 +133,11 @@ function handleWebviewReady(send: WsSend, ctx: ClientMessageContext): void {
   const adapter = store.getAdapter();
 
   // 1. Provider capabilities (must arrive before any agent messages)
+  const prov = runtime?.provider;
   send({
     type: 'providerCapabilities',
-    readingTools: [...claudeProvider.readingTools],
-    subagentToolNames: [...claudeProvider.subagentToolNames],
+    readingTools: prov ? [...prov.readingTools] : [],
+    subagentToolNames: prov ? [...prov.subagentToolNames] : [],
   });
 
   // 2. Assets (from server cache, loaded at startup via pngjs)

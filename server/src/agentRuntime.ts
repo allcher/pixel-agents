@@ -66,6 +66,7 @@ export class AgentRuntime {
 
   // Dependencies
   readonly dismissalTracker = new DismissalTracker();
+  readonly provider: HookProvider;
   private hookEventHandler: HookEventHandler;
   private lifecycleCallbacks: RuntimeLifecycleCallbacks = {};
 
@@ -74,6 +75,7 @@ export class AgentRuntime {
     provider: HookProvider,
   ) {
     // Wire module-level dependencies
+    this.provider = provider;
     setDismissalTracker(this.dismissalTracker);
     setHookProvider(provider);
     setFileWatcherHookProvider(provider);
